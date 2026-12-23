@@ -178,6 +178,8 @@ class SmartServiceServiceTest {
     InOrder order = inOrder(deviceFhirClientService, repository);
     order.verify(deviceFhirClientService).storeResource(stored.capture());
     order.verify(repository).delete(smartService);
+    assertThat(loggedMessages()).anySatisfy(message ->
+        assertThat(message).contains("deleted SmartService", smartService.getId().toString(), CLIENT_ID));
     assertThat(stored.getValue().getStatus()).isEqualTo(FHIRDeviceStatus.INACTIVE);
   }
 

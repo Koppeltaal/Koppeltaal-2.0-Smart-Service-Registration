@@ -198,20 +198,6 @@ public class SmartService extends DbEntity {
 
   @Override
   public String toString() {
-    return "SmartService{" +
-            "role=" + role +
-            ", clientId='" + clientId + '\'' +
-            ", status=" + status +
-            ", jwksEndpoint=" + jwksEndpoint +
-            ", publicKey='" + publicKey + '\'' +
-            ", name='" + name + '\'' +
-            ", fhirStoreDeviceId='" + fhirStoreDeviceId + '\'' +
-            ", patientIdps=" + patientIdps +
-            ", practitionerIdps=" + practitionerIdps +
-            ", relatedPersonIdps=" + relatedPersonIdps +
-            ", allowedRedirects=" + allowedRedirects +
-            ", deactivatedOn=" + deactivatedOn +
-            ", deactivationReason='" + deactivationReason + '\'' +
-            "} " + super.toString();
+    return "SmartService{id=" + getId() + ", status=" + status + "}";
   }
 }

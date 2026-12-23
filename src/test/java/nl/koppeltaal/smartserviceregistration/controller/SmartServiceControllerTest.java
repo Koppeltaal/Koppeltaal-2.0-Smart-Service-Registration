@@ -13,8 +13,8 @@ import nl.koppeltaal.smartserviceregistration.repository.IdentityProviderReposit
 import nl.koppeltaal.smartserviceregistration.service.SmartServiceService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.web.servlet.MockMvc;
@@ -23,9 +23,9 @@ import org.springframework.test.web.servlet.MockMvc;
 class SmartServiceControllerTest {
 
   @Autowired private MockMvc mockMvc;
-  @MockBean private SmartServiceService smartServiceService;
-  @MockBean private SmartServiceConfiguration smartServiceConfiguration;
-  @MockBean private IdentityProviderRepository identityProviderRepository;
+  @MockitoBean private SmartServiceService smartServiceService;
+  @MockitoBean private SmartServiceConfiguration smartServiceConfiguration;
+  @MockitoBean private IdentityProviderRepository identityProviderRepository;
 
   @Test
   void aConcurrentChangeSendsTheUserBackToTheOverview() throws Exception {

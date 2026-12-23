@@ -57,3 +57,9 @@ The `<server>` tag should be added like this, replace the username and password:
   <password>{{YOUR_GITHUB_PERSONAL_ACCESS_TOKEN}}</password>
 </server>
 ```
+
+## Container builds
+
+Use [BuildKit secrets](https://docs.docker.com/build/ci/github-actions/secrets/) for Maven access to GitHub Packages. The GitHub workflow passes `SETTINGS_XML_USERNAME` and `SETTINGS_XML_PASSWORD` to the Maven build step. Keep both values out of Docker build arguments.
+
+For GitLab Auto DevOps, set `AUTO_DEVOPS_BUILD_IMAGE_FORWARDED_CI_VARIABLES` to `SETTINGS_XML_USERNAME,SETTINGS_XML_PASSWORD` and verify access on the intended branches. Remove any legacy Maven credentials from the build arguments. The Dockerfile reads the [forwarded variables](https://docs.gitlab.com/topics/autodevops/customize/#forward-cicd-variables-to-the-build-environment) from the temporary BuildKit secret file.

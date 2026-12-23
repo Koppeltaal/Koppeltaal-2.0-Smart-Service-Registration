@@ -9,7 +9,7 @@ import nl.koppeltaal.smartserviceregistration.model.SmartServiceStatus;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +24,19 @@ class SmartServiceVersionTest {
   @AfterEach
   void cleanUp() {
     repository.deleteAll();
+  }
+
+  @Test
+  void loggingDetachedServicesDoesNotLoadAssociationsOrExposeRegistrationDetails() {
+    SmartService service = new SmartService();
+    service.setName("Example registration");
+    service.setDeactivationReason("Private explanation");
+    UUID id = repository.save(service).getId();
+
+    SmartService detached = repository.findById(id).orElseThrow();
+    assertThat(detached.toString())
+        .contains(id.toString())
+        .doesNotContain(service.getName(), service.getDeactivationReason());
   }
 
   @Test

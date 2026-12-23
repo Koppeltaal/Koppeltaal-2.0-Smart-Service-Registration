@@ -10,8 +10,8 @@ import nl.koppeltaal.smartserviceregistration.service.DeactivationService;
 import nl.koppeltaal.smartserviceregistration.service.DeactivationService.Outcome;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -23,7 +23,7 @@ class DeactivationControllerTest {
   private static final String DETECTION = "6c3b9b8e-1d1f-4c55-9d43-1f0c2f3a9b10";
 
   @Autowired private MockMvc mockMvc;
-  @MockBean private DeactivationService deactivationService;
+  @MockitoBean private DeactivationService deactivationService;
 
   /** The LoggedInInterceptor branches on the servlet path, which MockMvc leaves empty by default. */
   private static MockHttpServletRequestBuilder deactivations(String body) {
