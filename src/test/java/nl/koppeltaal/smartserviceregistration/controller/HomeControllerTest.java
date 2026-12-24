@@ -17,8 +17,8 @@ import nl.koppeltaal.smartserviceregistration.service.SmartServiceService;
 import nl.koppeltaal.smartserviceregistration.service.SuspensionAdmins;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -32,9 +32,9 @@ class HomeControllerTest {
   private static final String ADMIN = "joris@headease.nl";
 
   @Autowired private MockMvc mockMvc;
-  @MockBean private SmartServiceService smartServiceService;
-  @MockBean private RoleService roleService;
-  @MockBean private SuspensionAdmins suspensionAdmins;
+  @MockitoBean private SmartServiceService smartServiceService;
+  @MockitoBean private RoleService roleService;
+  @MockitoBean private SuspensionAdmins suspensionAdmins;
 
   private static SmartService smartService(SmartServiceStatus status) {
     SmartService smartService = new SmartService();

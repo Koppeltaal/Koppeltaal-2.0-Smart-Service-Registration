@@ -431,9 +431,9 @@ public class SmartServiceService {
 
       final SmartService smartService = optionalSmartService.get();
 
-      LOG.info("User [{}] deleted SmartService {}.", user, smartService);
       markDeviceStatus(smartService, FHIRDeviceStatus.INACTIVE);
       repository.delete(smartService);
+      LOG.info("User [{}] deleted SmartService [{}] with client_id [{}].", user, id, smartService.getClientId());
     } finally {
       deviceStatusLock.unlock();
     }
